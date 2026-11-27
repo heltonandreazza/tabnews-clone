@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Detects changes to the agent harness that may need an entry in
-# docs/harness-changelog.md. See .claude/skills/harness-log/SKILL.md.
+# docs/harness/. See .claude/skills/harness-log/SKILL.md.
 #
 # Modes:
 #   (no args)        Stop hook. Reads hook JSON on stdin. Asks Claude to run the
@@ -21,7 +21,7 @@ cd "$root" || exit 0
 state_file=".claude/harness-log.state"
 
 # Files that steer or check agents. Keep in sync with "What counts as a harness
-# change" in docs/harness-changelog.md.
+# change" in docs/harness/README.md.
 pathspecs=(
   'AGENTS.md' 'CLAUDE.md' '.claude' '.mcp.json'
   '.cursor' '.cursorrules' '.github' '.husky'
@@ -31,7 +31,7 @@ pathspecs=(
   'vitest.config.*' 'jest.config.*' 'playwright.config.*'
   ':(exclude).claude/harness-log.state'
   ':(exclude).claude/settings.local.json'
-  ':(exclude)docs/harness-changelog.md'
+  ':(exclude)docs/harness'
 )
 
 read_state() { [ -f "$state_file" ] && sed -n "s/^$1=//p" "$state_file" | head -n 1; }
@@ -49,12 +49,16 @@ changed_files() {
   } | sort -u
 }
 
+# Path plus content hash of each changed file. Committing the files does not change
+# it, so the hook does not report already-reviewed changes again after a commit.
 fingerprint() {
-  {
-    git diff "$base" -- "${pathspecs[@]}"
-    git ls-files --others --exclude-standard -z -- "${pathspecs[@]}" |
-      xargs -0 cat 2>/dev/null
-  } | git hash-object --stdin
+  changed_files | while IFS= read -r f; do
+    if [ -f "$f" ]; then
+      printf '%s %s\n' "$f" "$(git hash-object -- "$f")"
+    else
+      printf '%s deleted\n' "$f"
+    fi
+  done | git hash-object --stdin
 }
 
 write_state() {

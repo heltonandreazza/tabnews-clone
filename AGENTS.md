@@ -33,5 +33,5 @@ Exact versions live in `package.json`.
 - `next.config.ts` pins `turbopack.root` to this folder. Keep it: without it, Turbopack
   picks a parent folder when another `package-lock.json` exists higher up.
 - When you change the harness (agent instruction files, hooks, checks, CI gates,
-  agent settings), add an entry to `docs/harness-changelog.md`. Use its template. In
-  Claude Code, the `harness-log` skill drafts the entries; a Stop hook reminds you.
+  agent settings), add an entry in `docs/harness/` (see its README). In Claude Code,
+  the `harness-log` skill drafts the entries; a Stop hook reminds you.

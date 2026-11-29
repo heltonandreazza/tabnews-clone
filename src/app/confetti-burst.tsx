@@ -19,8 +19,16 @@ const serverSize = () => 0;
 
 /** One burst of confetti over the whole viewport when the page loads. */
 export function ConfettiBurst() {
-  const width = useSyncExternalStore(subscribe, () => window.innerWidth, serverSize);
-  const height = useSyncExternalStore(subscribe, () => window.innerHeight, serverSize);
+  const width = useSyncExternalStore(
+    subscribe,
+    () => window.innerWidth,
+    serverSize,
+  );
+  const height = useSyncExternalStore(
+    subscribe,
+    () => window.innerHeight,
+    serverSize,
+  );
   const reducedMotion = useSyncExternalStore(
     subscribe,
     () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,

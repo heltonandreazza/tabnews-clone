@@ -43,7 +43,9 @@ export default function Home() {
         {/* Full width and a 32px line fit both the fallback and the count, so
             the swap does not move this line or the link below. */}
         <p className="min-h-8 self-stretch text-base leading-8">
-          <Suspense fallback={<span className="opacity-60">Counting posts…</span>}>
+          <Suspense
+            fallback={<span className="opacity-60">Counting posts…</span>}
+          >
             <PostCount />
           </Suspense>
         </p>

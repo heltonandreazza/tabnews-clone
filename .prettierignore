@@ -1,0 +1,10 @@
+# Prettier also skips everything in .gitignore.
+
+# Third-party skill files. skills-lock.json pins them by content hash, so
+# formatting them would break the hash check.
+.agents/
+.claude/skills/vercel-react-best-practices
+
+# Files that tools write.
+package-lock.json
+skills-lock.json

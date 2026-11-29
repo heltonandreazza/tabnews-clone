@@ -53,16 +53,21 @@ Resulting structure of `AGENTS.md`:
 # <project name>
 
 ## Goal
+
 <one sentence>
 
 ## Stack
+
 Exact versions live in `package.json`.
+
 - <framework + major version>
 - ...
 
 ## Commands
+
 - `<command>` — <what it does>
 
 ## Rules
+
 - <rule that prevents a likely mistake>. <why>
 ```

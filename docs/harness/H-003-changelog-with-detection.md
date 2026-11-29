@@ -42,8 +42,20 @@ and git already records commits.
 5. Register it as a Stop hook in `.claude/settings.json`:
 
    ```json
-   {"hooks":{"Stop":[{"hooks":[{"type":"command",
-     "command":"\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/harness-check.sh"}]}]}}
+   {
+     "hooks": {
+       "Stop": [
+         {
+           "hooks": [
+             {
+               "type": "command",
+               "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/harness-check.sh"
+             }
+           ]
+         }
+       ]
+     }
+   }
    ```
 
 6. Add `.claude/harness-log.state` to `.gitignore`.

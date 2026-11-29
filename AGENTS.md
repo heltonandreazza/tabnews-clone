@@ -42,6 +42,9 @@ Exact versions live in `package.json`.
   for mobile throttling. Measure a production build with a cold cache, at least 3 runs
   per version in alternating order. Do not write custom benchmark scripts; if a task
   needs more runs than the MCP can handle, ask first.
+- A pre-commit hook (Husky + lint-staged, config in `package.json`) runs ESLint and
+  Prettier on staged files. It fixes what it can and blocks the commit on errors.
+  Fix the cause; do not skip it with `--no-verify` or `HUSKY=0`.
 - When you change the harness (agent instruction files, hooks, checks, CI gates,
   agent settings), add an entry in `docs/harness/` (see its README). In Claude Code,
   the `harness-log` skill drafts the entries; a Stop hook reminds you.

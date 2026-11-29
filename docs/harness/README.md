@@ -90,6 +90,7 @@ One row per change, oldest first. IDs never change.
 | [H-005](H-005-chrome-devtools-mcp-performance.md) | Measure performance with the Chrome DevTools MCP server                     | Runtime + Guide | Web apps where agents measure or compare page performance                                                          |
 | [H-006](H-006-nextjs-eslint-guide.md)             | Follow the Next.js ESLint guide, with a `lint:fix` script                   | Sensor          | Next.js 16+ projects that lint with ESLint, or still use `next lint`                                               |
 | [H-007](H-007-prettier.md)                        | Format with Prettier, integrated with ESLint                                | Sensor          | JS/TS projects without a formatter, or with ESLint rules that may conflict with one                                |
+| [H-008](H-008-pre-commit-lint-staged.md)          | Run ESLint and Prettier on staged files before each commit                  | Sensor          | JS/TS projects with ESLint and Prettier where nothing blocks unchecked commits                                     |
 
 ## Candidate changes (not applied)
 

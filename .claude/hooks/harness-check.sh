@@ -23,7 +23,7 @@ state_file=".claude/harness-log.state"
 # Files that steer or check agents. Keep in sync with "What counts as a harness
 # change" in docs/harness/README.md.
 pathspecs=(
-  'AGENTS.md' 'CLAUDE.md' '.claude' '.mcp.json'
+  'AGENTS.md' 'CLAUDE.md' '.claude' '.mcp.json' '.agents' 'skills-lock.json'
   '.cursor' '.cursorrules' '.github' '.husky'
   'package.json'
   'eslint.config.*' '.eslintrc*' '.prettierrc*' 'prettier.config.*'

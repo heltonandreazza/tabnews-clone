@@ -73,6 +73,6 @@ https://code.claude.com/docs/en/hooks. Skill location, frontmatter and `$ARGUMEN
 https://code.claude.com/docs/en/skills.
 
 **Project-specific details.** The `pathspecs` list covers `AGENTS.md`, `CLAUDE.md`,
-`.claude/`, `.mcp.json`, `.cursor/`, `.github/`, `.husky/`, `package.json`, ESLint,
+`.claude/`, `.mcp.json`, `.agents/`, `skills-lock.json` (added with H-004), `.cursor/`, `.github/`, `.husky/`, `package.json`, ESLint,
 Prettier, `tsconfig*.json`, and Vitest/Jest/Playwright configs. It excludes
 `docs/harness/`, the state file and `.claude/settings.local.json`.

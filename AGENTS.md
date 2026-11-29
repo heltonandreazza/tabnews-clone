@@ -27,11 +27,17 @@ Exact versions live in `package.json`.
 - `npm run build` — production build
 - `npm run start` — serve the production build
 - `npm run lint` — run ESLint
+- `npm run lint:fix` — run ESLint and apply its automatic fixes
 
 ## Rules
 
 - `next.config.ts` pins `turbopack.root` to this folder. Keep it: without it, Turbopack
   picks a parent folder when another `package-lock.json` exists higher up.
+- Measure performance with the Chrome DevTools MCP server (`chrome-devtools` in
+  `.mcp.json`): `performance_start_trace` for LCP, CLS, TTFB and insights, `emulate`
+  for mobile throttling. Measure a production build with a cold cache, at least 3 runs
+  per version in alternating order. Do not write custom benchmark scripts; if a task
+  needs more runs than the MCP can handle, ask first.
 - When you change the harness (agent instruction files, hooks, checks, CI gates,
   agent settings), add an entry in `docs/harness/` (see its README). In Claude Code,
   the `harness-log` skill drafts the entries; a Stop hook reminds you.

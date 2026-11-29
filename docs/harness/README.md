@@ -70,6 +70,11 @@ Decision rules learned from the changes. Use them for new harness work too.
   code. Fix wrong facts first, then remove what does not belong. (H-002)
 - **Do not edit tool-managed blocks.** Keep blocks that a tool generates (marked by
   BEGIN/END comments) as they are, and add your content outside them. (H-001)
+- **Review third-party skills before use, and pin them.** Read every file of an
+  installed skill, and keep a lockfile with the source commit. (H-004)
+- **Prefer official tools to custom scripts.** For measurement and checks, use a
+  standard, pinned tool that the project declares. Write custom tooling only after the
+  user agrees. (H-005)
 
 ## Index
 
@@ -80,6 +85,9 @@ One row per change, oldest first. IDs never change.
 | [H-001](H-001-agents-md-single-source.md) | Make `AGENTS.md` the single source of agent instructions | Guide | `CLAUDE.md` or another tool-specific file holds project content, and more than one agent tool may work in the repo |
 | [H-002](H-002-remove-short-lived-content.md) | Remove short-lived and narrow content from `AGENTS.md` | Guide | An agent instruction file has project status, history, exact versions, placeholders or task-specific trivia |
 | [H-003](H-003-changelog-with-detection.md) | Add a harness changelog with automatic detection | Guide + Sensor | Always; the hook part needs Claude Code |
+| [H-004](H-004-react-best-practices-skill.md) | Install the React best practices skill with the `skills` CLI and a lockfile | Guide | Always for React or Next.js projects; the CLI part for any third-party skill |
+| [H-005](H-005-chrome-devtools-mcp-performance.md) | Measure performance with the Chrome DevTools MCP server | Runtime + Guide | Web apps where agents measure or compare page performance |
+| [H-006](H-006-nextjs-eslint-guide.md) | Follow the Next.js ESLint guide, with a `lint:fix` script | Sensor | Next.js 16+ projects that lint with ESLint, or still use `next lint` |
 
 ## Candidate changes (not applied)
 
